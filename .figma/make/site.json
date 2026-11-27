@@ -1,0 +1,11 @@
+{
+  "title": "Apollo",
+  "description": "Experience a sleek, dark-themed music platform designed for relaxation, featuring personalized playlists, easy navigation, and a soothing ambiance.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
