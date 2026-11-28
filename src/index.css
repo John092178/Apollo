@@ -1135,6 +1135,17 @@ input[type="range"]:hover::-webkit-slider-thumb {
   width: 0;
 }
 
+.collection-item.active {
+  background: rgba(124, 105, 239, 0.14);
+}
+
+.placeholder-page h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
 @media (max-width: 1240px) {
   .mood-filters button:last-child {
     display: none;
