@@ -1,38 +1,57 @@
-import Badge from "./Badge";
-import Icon from "./Icon";
+import type { KeyboardEvent } from "react"
+import Badge from "./Badge"
+import Icon from "./Icon"
 
-type TrackCardProps =
-  | {
-      variant: "recent";
-      title: string;
-      artist: string;
-      image: string;
-      alt: string;
-      playing?: boolean;
-      onPlay: () => void;
-    }
-  | {
-      variant: "discover";
-      title: string;
-      description: string;
-      image: string;
-      alt: string;
-      match: string;
-      onPlay: () => void;
-    }
-  | {
-      variant: "mix";
-      number: string;
-      title: string;
-      artists: string;
-      image: string;
-      onPlay: () => void;
-    };
+type Openable = {
+  onOpen?: () => void
+}
+
+function openable(onOpen: () => void) {
+  return {
+    onClick: onOpen,
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.target !== event.currentTarget) return
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault()
+        onOpen()
+      }
+    },
+    role: "link" as const,
+    tabIndex: 0,
+  }
+}
+
+type TrackCardProps = {
+  variant: "recent"
+  title: string
+  artist: string
+  image: string
+  alt: string
+  playing?: boolean
+  onPlay: () => void
+} & Openable | {
+  variant: "discover"
+  title: string
+  description: string
+  image: string
+  alt: string
+  match: string
+  onPlay: () => void
+} & Openable | {
+  variant: "mix"
+  number: string
+  title: string
+  artists: string
+  image: string
+  onPlay: () => void
+} & Openable
 
 export default function TrackCard(props: TrackCardProps) {
+  const openProps = props.onOpen ? openable(props.onOpen) : {}
+
   if (props.variant === "discover") {
     return (
-      <article className="discover-card">
+      <article className="discover-card" {...openProps}>
         <img alt={props.alt} src={props.image} />
         <div className="discover-scrim" />
         <Badge>{props.match}</Badge>
@@ -44,19 +63,22 @@ export default function TrackCard(props: TrackCardProps) {
           <button
             aria-label={`Play ${props.title}`}
             className="discover-play"
-            onClick={props.onPlay}
+            onClick={(event) => {
+              event.stopPropagation()
+              props.onPlay()
+            }}
             type="button"
           >
             <Icon name="play" />
           </button>
         </div>
       </article>
-    );
+    )
   }
 
   if (props.variant === "mix") {
     return (
-      <article className="mix-card">
+      <article className="mix-card" {...openProps}>
         <img alt="" src={props.image} />
         <span className="mix-number">{props.number}</span>
         <div className="mix-copy">
@@ -66,23 +88,29 @@ export default function TrackCard(props: TrackCardProps) {
         <button
           aria-label={`Play ${props.title}`}
           className="mix-play"
-          onClick={props.onPlay}
+          onClick={(event) => {
+            event.stopPropagation()
+            props.onPlay()
+          }}
           type="button"
         >
           <Icon name="play" />
         </button>
       </article>
-    );
+    )
   }
 
   return (
-    <article className="music-card">
+    <article className="music-card" {...openProps}>
       <div className="cover-wrap">
         <img alt={props.alt} src={props.image} />
         <button
           aria-label={`Play ${props.title}`}
           className="card-play"
-          onClick={props.onPlay}
+          onClick={(event) => {
+            event.stopPropagation()
+            props.onPlay()
+          }}
           type="button"
         >
           <Icon name="play" />
@@ -94,12 +122,17 @@ export default function TrackCard(props: TrackCardProps) {
           <h3>{props.title}</h3>
           <p>{props.artist}</p>
         </div>
-        <button aria-label={`More options for ${props.title}`} className="more-button" type="button">
+        <button
+          aria-label={`More options for ${props.title}`}
+          className="more-button"
+          onClick={(event) => event.stopPropagation()}
+          type="button"
+        >
           <span />
           <span />
           <span />
         </button>
       </div>
     </article>
-  );
+  )
 }

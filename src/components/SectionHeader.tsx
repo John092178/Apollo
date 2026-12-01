@@ -5,11 +5,11 @@ export default function SectionHeader({
   actionLabel,
   onAction,
 }: {
-  kicker?: string;
-  title: string;
-  subtitle: string;
-  actionLabel: string;
-  onAction: () => void;
+  kicker?: string
+  title: string
+  subtitle: string
+  actionLabel?: string
+  onAction?: () => void
 }) {
   return (
     <div className="section-heading">
@@ -18,9 +18,11 @@ export default function SectionHeader({
         <h2>{title}</h2>
         <p>{subtitle}</p>
       </div>
-      <button className="text-button" onClick={onAction} type="button">
-        {actionLabel}
-      </button>
+      {actionLabel && onAction ? (
+        <button className="text-button" onClick={onAction} type="button">
+          {actionLabel}
+        </button>
+      ) : null}
     </div>
-  );
+  )
 }

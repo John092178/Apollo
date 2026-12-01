@@ -37,17 +37,6 @@ export default function TopBar({
           <Icon name="chevronRight" />
         </button>
       </div>
-      <div className="profile-controls">
-        <button aria-label="Notifications" className="icon-button notification" type="button">
-          <Icon name="bell" />
-          <span className="notification-dot" />
-        </button>
-        <button className="profile" type="button">
-          <span className="avatar">A</span>
-          <span>Alex Morgan</span>
-          <Icon name="chevronRight" />
-        </button>
-      </div>
     </header>
   );
 }
