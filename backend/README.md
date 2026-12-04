@@ -1,6 +1,6 @@
 # Apollo backend
 
-This is the backend scaffold for the Apollo music app. It is intentionally separate from the Vite frontend so the existing React app is untouched.
+This is the backend scaffold for the Apollo music app. It runs as a separate Fastify service; the React frontend calls it through Vite's `/api` dev proxy.
 
 ## Stack
 
@@ -28,6 +28,10 @@ Health check:
 curl http://localhost:4000/health
 ```
 
+No database or `.env` file is required for the dummy API: routes read the in-memory store in `src/data/store.ts`, and `src/config/env.ts` provides development defaults. Data resets whenever the server restarts.
+
+`pnpm` is pinned in `package.json` (`packageManager`), so Corepack will use the right version. If `pnpm` is not on your PATH, run the same commands with `corepack pnpm ...`.
+
 ## Scripts
 
 | Script | What it does |
@@ -54,7 +58,8 @@ backend/
 │   ├── config/
 │   │   └── env.ts             # Validated environment variables
 │   ├── data/
-│   │   └── store.ts           # Temporary in-memory data
+│   │   ├── catalog.json       # Dummy catalog shared with the UI
+│   │   └── store.ts           # In-memory store + helpers
 │   ├── db/
 │   │   ├── client.ts          # PostgreSQL connection pool
 │   │   └── seed.ts            # Seed runner
@@ -84,14 +89,14 @@ backend/
 
 ## Connecting the React app
 
-When you are ready to wire Apollo's frontend to this API:
+The frontend is already wired to this API:
 
-1. Add `VITE_API_URL=http://localhost:4000/api` to the frontend `.env`.
-2. Create a small `src/lib/api.ts` in the frontend.
-3. Replace static imports from `src/data/tracks.ts` with fetched data.
-4. Keep the existing pages and components; only swap their data source.
+1. `vite.config.ts` proxies `/api` to `http://localhost:4000` (override with `API_PROXY_TARGET`).
+2. `src/lib/api.ts` in the frontend wraps the endpoints and envelopes.
+3. Pages fetch catalog, library, playlists, and search data; likes, plays, playlist creation, and track add/remove write back to this API.
+4. If the API is offline, the UI keeps working from the bundled fallback in `src/data/catalog.ts`.
 
-No frontend files were changed by this scaffold.
+Set `VITE_API_URL` only if you want the frontend to call a different origin directly.
 
 ## Docker
 

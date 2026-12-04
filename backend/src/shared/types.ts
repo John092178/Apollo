@@ -19,6 +19,7 @@ export type Playlist = {
   description: string
   image: string
   alt: string
+  match?: string
   ownerId: Id
   trackIds: Id[]
   createdAt: string
@@ -31,11 +32,20 @@ export type Mix = {
   artists: string
   image: string
   number: number
+  trackIds: Id[]
 }
 
 export type Genre = {
   id: Id
   name: string
+  image: string
+  alt: string
+}
+
+export type Album = {
+  id: Id
+  title: string
+  artist: string
   image: string
   alt: string
 }

@@ -34,6 +34,14 @@ react(),
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
       strictPort: true,
+      proxy: {
+        // Forward /api/* to the local dummy Fastify backend, so the frontend
+        // can call relative /api URLs without CORS or extra env setup.
+        '/api': {
+          target: process.env.API_PROXY_TARGET || 'http://localhost:4000',
+          changeOrigin: true,
+        },
+      },
       watch: {
         ignored: [
           '**/.figma/**',

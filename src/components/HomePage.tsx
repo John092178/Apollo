@@ -1,28 +1,50 @@
+import type { Genre, Mix, Playlist, Track } from "../lib/api"
 import {
   destinations,
-  discoveries,
   featuredPlaylist,
   moodPage,
-  moods,
-  nightlyMixes,
-  recentlyPlayed,
   type AppPage,
-} from "../data/tracks";
-import Icon from "./Icon";
-import SectionHeader from "./SectionHeader";
-import TrackCard from "./TrackCard";
+} from "../data/tracks"
+import Icon from "./Icon"
+import SectionHeader from "./SectionHeader"
+import TrackCard from "./TrackCard"
 
 export default function HomePage({
+  featured,
+  featuredMeta,
+  recentTracks,
+  discoverPlaylists,
+  mixes,
+  genres,
+  currentId,
   isPlaying,
-  onPlay,
+  onPlayTrack,
+  onPlayPlaylist,
+  onPlayMix,
   onTogglePlay,
   onOpenPage,
+  onOpenPlaylist,
+  onMoreTrack,
 }: {
-  isPlaying: boolean;
-  onPlay: () => void;
-  onTogglePlay: () => void;
-  onOpenPage: (page: AppPage) => void;
+  featured: Playlist
+  featuredMeta: string
+  recentTracks: Track[]
+  discoverPlaylists: Playlist[]
+  mixes: Mix[]
+  genres: Genre[]
+  currentId: string | null
+  isPlaying: boolean
+  onPlayTrack: (track: Track, queue?: Track[]) => void
+  onPlayPlaylist: (playlist: Playlist) => void
+  onPlayMix: (mix: Mix) => void
+  onTogglePlay: () => void
+  onOpenPage: (page: AppPage) => void
+  onOpenPlaylist: (playlist: Playlist) => void
+  onMoreTrack: (track: Track) => void
 }) {
+  const featuredPlaying =
+    isPlaying && Boolean(currentId && featured.trackIds.includes(currentId))
+
   return (
     <>
       <section className="welcome">
@@ -31,14 +53,14 @@ export default function HomePage({
           <p className="intro">Let the day fade out. Here’s a soundtrack for your night.</p>
         </div>
         <div className="mood-filters" aria-label="Choose a mood">
-          {moods.map((mood) => (
+          {genres.slice(0, 4).map((genre, index) => (
             <button
-              className={mood === moods[0] ? "selected" : ""}
-              key={mood}
-              onClick={() => onOpenPage(moodPage(mood))}
+              className={index === 0 ? "selected" : ""}
+              key={genre.id}
+              onClick={() => onOpenPage(moodPage(genre.name))}
               type="button"
             >
-              {mood}
+              {genre.name}
             </button>
           ))}
         </div>
@@ -47,41 +69,45 @@ export default function HomePage({
       <section
         aria-label="Featured playlist"
         className="hero"
-        onClick={() => onOpenPage(destinations.moonlitMelodies)}
+        onClick={() => onOpenPlaylist(featured)}
         onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
+          if (event.target !== event.currentTarget) return
           if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            onOpenPage(destinations.moonlitMelodies);
+            event.preventDefault()
+            onOpenPlaylist(featured)
           }
         }}
         role="link"
         tabIndex={0}
       >
-        <div className="hero-image" />
+        <div
+          className="hero-image"
+          style={{ backgroundImage: `url("${featured.image}")` }}
+        />
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="featured-label">
             <span />
             {featuredPlaylist.label}
           </p>
-          <h2>{destinations.moonlitMelodies.title}</h2>
-          <p>{featuredPlaylist.description}</p>
+          <h2>{featured.title}</h2>
+          <p>{featured.description}</p>
           <div className="hero-actions">
             <button
               className="primary-button"
               onClick={(event) => {
-                event.stopPropagation();
-                onTogglePlay();
+                event.stopPropagation()
+                if (featuredPlaying) onTogglePlay()
+                else onPlayPlaylist(featured)
               }}
               type="button"
             >
               <span className="play-disc">
-                <Icon name={isPlaying ? "pause" : "play"} />
+                <Icon name={featuredPlaying ? "pause" : "play"} />
               </span>
-              {isPlaying ? "Playing now" : "Play playlist"}
+              {featuredPlaying ? "Pause playlist" : "Play playlist"}
             </button>
-            <span>{featuredPlaylist.meta}</span>
+            <span>{featuredMeta}</span>
           </div>
         </div>
         <div className="moon-orbit">
@@ -99,14 +125,15 @@ export default function HomePage({
           title="Recently played"
         />
         <div className="card-grid">
-          {recentlyPlayed.map((track, index) => (
+          {recentTracks.slice(0, 4).map((track) => (
             <TrackCard
               alt={track.alt}
               artist={track.artist}
               image={track.image}
-              key={track.title}
-              onPlay={onPlay}
-              playing={index === 0}
+              key={track.id}
+              onPlay={() => onPlayTrack(track, recentTracks)}
+              onMore={() => onMoreTrack(track)}
+              playing={currentId === track.id && isPlaying}
               title={track.title}
               variant="recent"
             />
@@ -123,15 +150,16 @@ export default function HomePage({
           title="Discover for you"
         />
         <div className="discover-grid">
-          {discoveries.map((item) => (
+          {discoverPlaylists.slice(0, 4).map((playlist) => (
             <TrackCard
-              alt={item.alt}
-              description={item.description}
-              image={item.image}
-              key={item.title}
-              match={item.match}
-              onPlay={onPlay}
-              title={item.title}
+              alt={playlist.alt}
+              description={playlist.description}
+              image={playlist.image}
+              key={playlist.id}
+              match={playlist.match ?? "Made for you"}
+              onOpen={() => onOpenPlaylist(playlist)}
+              onPlay={() => onPlayPlaylist(playlist)}
+              title={playlist.title}
               variant="discover"
             />
           ))}
@@ -147,13 +175,14 @@ export default function HomePage({
           title="Your nightly mixes"
         />
         <div className="mix-grid">
-          {nightlyMixes.map((mix) => (
+          {mixes.map((mix) => (
             <TrackCard
               artists={mix.artists}
               image={mix.image}
-              key={mix.title}
+              key={mix.id}
               number={mix.number}
-              onPlay={onPlay}
+              onOpen={() => onOpenPage(destinations.nightlyMixes)}
+              onPlay={() => onPlayMix(mix)}
               title={mix.title}
               variant="mix"
             />
@@ -161,5 +190,5 @@ export default function HomePage({
         </div>
       </section>
     </>
-  );
+  )
 }

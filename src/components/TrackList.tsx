@@ -1,35 +1,34 @@
-import { useState } from "react"
-import { currentTrack, type PlaylistTrack } from "../data/tracks"
+import type { Track } from "../lib/api"
 import Icon from "./Icon"
 
 export default function TrackList({
-  isPlaying,
-  onPlay,
-  onTogglePlay,
   tracks,
+  currentId,
+  isPlaying,
+  likedIds,
+  onPlayTrack,
+  onTogglePlay,
+  onToggleLike,
+  onRemove,
+  onMore,
 }: {
+  tracks: Track[]
+  currentId: string | null
   isPlaying: boolean
-  onPlay: () => void
+  likedIds: string[]
+  onPlayTrack: (track: Track, queue?: Track[]) => void
   onTogglePlay: () => void
-  tracks: PlaylistTrack[]
+  onToggleLike: (track: Track) => void
+  onRemove?: (track: Track) => void
+  onMore?: (track: Track) => void
 }) {
-  const [likedTitles, setLikedTitles] = useState<Set<string>>(
-    () =>
-      new Set(
-        tracks.filter((track) => track.liked).map((track) => track.title),
-      ),
-  )
-
-  function toggleLiked(title: string) {
-    setLikedTitles((previous) => {
-      const next = new Set(previous)
-      if (next.has(title)) {
-        next.delete(title)
-      } else {
-        next.add(title)
-      }
-      return next
-    })
+  if (tracks.length === 0) {
+    return (
+      <div className="empty-state">
+        <h3>No tracks yet</h3>
+        <p>Add a few tracks and they will show up here.</p>
+      </div>
+    )
   }
 
   return (
@@ -46,7 +45,8 @@ export default function TrackList({
       </div>
       <ol className="track-list">
         {tracks.map((track, index) => {
-          const isCurrent = track.title === currentTrack.title
+          const isCurrent = track.id === currentId
+          const isLiked = likedIds.includes(track.id)
           const rowClass = isCurrent
             ? isPlaying
               ? "track-row"
@@ -54,7 +54,7 @@ export default function TrackList({
             : "track-row"
 
           return (
-            <li className={rowClass} key={track.title}>
+            <li className={rowClass} key={track.id}>
               <span className="track-index">
                 {isCurrent ? (
                   <span aria-hidden="true" className="playing-bars">
@@ -74,7 +74,9 @@ export default function TrackList({
                       : `Play ${track.title}`
                   }
                   className="row-play"
-                  onClick={() => (isCurrent ? onTogglePlay() : onPlay())}
+                  onClick={() =>
+                    isCurrent ? onTogglePlay() : onPlayTrack(track, tracks)
+                  }
                   type="button"
                 >
                   <Icon name={isCurrent && isPlaying ? "pause" : "play"} />
@@ -90,31 +92,41 @@ export default function TrackList({
               <span className="track-album">{track.album}</span>
               <button
                 aria-label={
-                  likedTitles.has(track.title)
+                  isLiked
                     ? `Remove ${track.title} from liked songs`
                     : `Add ${track.title} to liked songs`
                 }
-                className={
-                  likedTitles.has(track.title)
-                    ? "track-heart liked"
-                    : "track-heart"
-                }
-                onClick={() => toggleLiked(track.title)}
+                className={isLiked ? "track-heart liked" : "track-heart"}
+                onClick={() => onToggleLike(track)}
                 type="button"
               >
                 <Icon name="heart" />
               </button>
               <span className="track-duration">{track.duration}</span>
-              <button
-                aria-label={`More options for ${track.title}`}
-                className="more-button"
-                onClick={(event) => event.stopPropagation()}
-                type="button"
-              >
-                <span />
-                <span />
-                <span />
-              </button>
+              {onRemove ? (
+                <button
+                  aria-label={`Remove ${track.title} from this playlist`}
+                  className="more-button remove-button"
+                  onClick={() => onRemove(track)}
+                  type="button"
+                >
+                  <Icon name="close" />
+                </button>
+              ) : (
+                <button
+                  aria-label={`More options for ${track.title}`}
+                  className="more-button"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onMore?.(track)
+                  }}
+                  type="button"
+                >
+                  <span />
+                  <span />
+                  <span />
+                </button>
+              )}
             </li>
           )
         })}

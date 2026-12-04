@@ -2,7 +2,7 @@ import type { FastifyPluginAsync } from "fastify"
 import { z } from "zod"
 import { paginationQuerySchema, paginate } from "../../shared/pagination"
 import { errors } from "../../shared/errors"
-import { getTrack, listGenres, listMixes, listTracks } from "./catalog.service"
+import { getTrack, listAlbums, listGenres, listMixes, listTracks } from "./catalog.service"
 
 export const catalogRoutes: FastifyPluginAsync = async (app) => {
   app.get("/tracks", async (request) => {
@@ -25,5 +25,9 @@ export const catalogRoutes: FastifyPluginAsync = async (app) => {
 
   app.get("/mixes", async () => {
     return { data: listMixes() }
+  })
+
+  app.get("/albums", async () => {
+    return { data: listAlbums() }
   })
 }

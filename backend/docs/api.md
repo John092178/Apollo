@@ -37,6 +37,7 @@ Errors use:
 | GET | `/catalog/tracks/:id` | Single track |
 | GET | `/catalog/genres` | Mood and genre tiles |
 | GET | `/catalog/mixes` | Nightly mixes |
+| GET | `/catalog/albums` | Albums in the demo library |
 | GET | `/library/liked` | Liked tracks |
 | PUT | `/library/liked/:id` | Like a track |
 | DELETE | `/library/liked/:id` | Unlike a track |
@@ -45,6 +46,8 @@ Errors use:
 | GET | `/playlists` | List playlists |
 | GET | `/playlists/:id` | Playlist with its tracks |
 | POST | `/playlists` | Create an in-memory playlist |
+| POST | `/playlists/:id/tracks` | Add tracks to a playlist |
+| DELETE | `/playlists/:id/tracks/:trackId` | Remove a track from a playlist |
 | PATCH | `/playlists/:id` | Scaffold only, returns `501` |
 | GET | `/search?q=moon` | Search tracks, playlists, mixes, and genres |
 | GET | `/stream/:id` | Returns an object-storage URL when `S3_BUCKET` is set |

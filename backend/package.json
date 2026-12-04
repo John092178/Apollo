@@ -4,8 +4,14 @@
   "private": true,
   "description": "API scaffold for the Apollo music app",
   "main": "dist/server.js",
+  "packageManager": "pnpm@10.34.3",
   "engines": {
     "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",

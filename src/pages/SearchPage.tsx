@@ -1,96 +1,76 @@
-import { useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import Icon from "../components/Icon"
 import SectionHeader from "../components/SectionHeader"
 import TrackCard from "../components/TrackCard"
-import {
-  destinations,
-  discoveries,
-  featuredPlaylist,
-  likedSongs,
-  moonlitTracks,
-  moodPage,
-  nightlyMixes,
-  recentlyPlayed,
-  searchGenres,
-  type AppPage,
-  type Discovery,
-  type NightlyMix,
-} from "../data/tracks"
-
-type TrackResult = {
-  title: string
-  artist: string
-  image: string
-  alt: string
-}
-
-type SearchResults = {
-  tracks: TrackResult[]
-  playlists: Discovery[]
-  mixes: NightlyMix[]
-}
-
-const moonlitPlaylist: Discovery = {
-  title: destinations.moonlitMelodies.title,
-  description: featuredPlaylist.description,
-  image:
-    "https://images.unsplash.com/photo-1611361513918-eee28c9d96a4?auto=format&fit=crop&w=600&q=88",
-  alt: "Moonlit Melodies playlist cover",
-  match: "Made for you",
-}
-
-function searchEverything(query: string): SearchResults {
-  const needle = query.toLowerCase()
-  const seen = new Set<string>()
-
-  const tracks = [...recentlyPlayed, ...moonlitTracks, ...likedSongs].filter(
-    (track) => {
-      const key = `${track.title}::${track.artist}`
-      if (seen.has(key)) {
-        return false
-      }
-
-      const matches =
-        track.title.toLowerCase().includes(needle) ||
-        track.artist.toLowerCase().includes(needle)
-      if (matches) {
-        seen.add(key)
-      }
-
-      return matches
-    },
-  )
-
-  const playlists = [moonlitPlaylist, ...discoveries].filter(
-    (playlist) =>
-      playlist.title.toLowerCase().includes(needle) ||
-      playlist.description.toLowerCase().includes(needle),
-  )
-
-  const mixes = nightlyMixes.filter(
-    (mix) =>
-      mix.title.toLowerCase().includes(needle) ||
-      mix.artists.toLowerCase().includes(needle),
-  )
-
-  return { tracks, playlists, mixes }
-}
+import { api, type Genre, type Mix, type Playlist, type SearchResults, type Track } from "../lib/api"
+import { destinations, moodPage, type AppPage } from "../data/tracks"
 
 export default function SearchPage({
+  genres,
   onOpenPage,
-  onPlay,
+  onPlayTrack,
+  onOpenPlaylist,
+  onPlayPlaylist,
+  onPlayMix,
+  onMoreTrack,
 }: {
+  genres: Genre[]
   onOpenPage: (page: AppPage) => void
-  onPlay: () => void
+  onPlayTrack: (track: Track, queue?: Track[]) => void
+  onOpenPlaylist: (playlist: Playlist) => void
+  onPlayPlaylist: (playlist: Playlist) => void
+  onPlayMix: (mix: Mix) => void
+  onMoreTrack: (track: Track) => void
 }) {
   const [query, setQuery] = useState("")
+  const [results, setResults] = useState<SearchResults | null>(null)
+  const [isSearching, setIsSearching] = useState(false)
+  const [error, setError] = useState("")
+  const [retryKey, setRetryKey] = useState(0)
   const trimmed = query.trim()
-  const results = useMemo(
-    () => (trimmed ? searchEverything(trimmed) : null),
-    [trimmed],
-  )
+
+  useEffect(() => {
+    if (!trimmed) {
+      setResults(null)
+      setError("")
+      setIsSearching(false)
+      return
+    }
+
+    let cancelled = false
+    setIsSearching(true)
+
+    const timer = window.setTimeout(() => {
+      api
+        .search(trimmed)
+        .then((data) => {
+          if (cancelled) return
+          setResults(data)
+          setError("")
+        })
+        .catch((reason) => {
+          if (cancelled) return
+          setResults(null)
+          setError(
+            reason instanceof Error ? reason.message : "Search is unavailable",
+          )
+        })
+        .finally(() => {
+          if (!cancelled) setIsSearching(false)
+        })
+    }, 250)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [trimmed, retryKey])
+
   const resultCount = results
-    ? results.tracks.length + results.playlists.length + results.mixes.length
+    ? results.tracks.length +
+      results.playlists.length +
+      results.mixes.length +
+      results.genres.length
     : 0
 
   return (
@@ -125,8 +105,25 @@ export default function SearchPage({
         </div>
       </section>
 
-      {results ? (
-        resultCount > 0 ? (
+      {trimmed ? (
+        isSearching && !results ? (
+          <div className="empty-state">
+            <h3>Searching…</h3>
+            <p>Looking through the dummy API.</p>
+          </div>
+        ) : error ? (
+          <div className="empty-state">
+            <h3>Search failed</h3>
+            <p>{error}</p>
+            <button
+              className="text-button"
+              onClick={() => setRetryKey((value) => value + 1)}
+              type="button"
+            >
+              Try again
+            </button>
+          </div>
+        ) : results && resultCount > 0 ? (
           <>
             {results.tracks.length > 0 ? (
               <section className="page-section">
@@ -140,8 +137,9 @@ export default function SearchPage({
                       alt={track.alt}
                       artist={track.artist}
                       image={track.image}
-                      key={track.title}
-                      onPlay={onPlay}
+                      key={track.id}
+                      onPlay={() => onPlayTrack(track, results.tracks)}
+                      onMore={() => onMoreTrack(track)}
                       title={track.title}
                       variant="recent"
                     />
@@ -162,16 +160,10 @@ export default function SearchPage({
                       alt={playlist.alt}
                       description={playlist.description}
                       image={playlist.image}
-                      key={playlist.title}
-                      match={playlist.match}
-                      onOpen={() =>
-                        onOpenPage(
-                          playlist.title === destinations.moonlitMelodies.title
-                            ? destinations.moonlitMelodies
-                            : moodPage(playlist.title),
-                        )
-                      }
-                      onPlay={onPlay}
+                      key={playlist.id}
+                      match={playlist.match ?? "Playlist"}
+                      onOpen={() => onOpenPlaylist(playlist)}
+                      onPlay={() => onPlayPlaylist(playlist)}
                       title={playlist.title}
                       variant="discover"
                     />
@@ -191,13 +183,36 @@ export default function SearchPage({
                     <TrackCard
                       artists={mix.artists}
                       image={mix.image}
-                      key={mix.title}
-                      onOpen={() => onOpenPage(destinations.nightlyMixes)}
-                      onPlay={onPlay}
+                      key={mix.id}
                       number={mix.number}
+                      onOpen={() => onOpenPage(destinations.nightlyMixes)}
+                      onPlay={() => onPlayMix(mix)}
                       title={mix.title}
                       variant="mix"
                     />
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {results.genres.length > 0 ? (
+              <section className="page-section">
+                <SectionHeader
+                  subtitle={`Moods matching “${trimmed}”`}
+                  title="Moods and genres"
+                />
+                <div className="genre-grid">
+                  {results.genres.map((genre) => (
+                    <button
+                      className="genre-tile"
+                      key={genre.id}
+                      onClick={() => onOpenPage(moodPage(genre.name))}
+                      type="button"
+                    >
+                      <img alt={genre.alt} src={genre.image} />
+                      <span aria-hidden="true" className="genre-scrim" />
+                      <span className="genre-name">{genre.name}</span>
+                    </button>
                   ))}
                 </div>
               </section>
@@ -219,10 +234,10 @@ export default function SearchPage({
             title="Moods and genres"
           />
           <div className="genre-grid">
-            {searchGenres.map((genre) => (
+            {genres.map((genre) => (
               <button
                 className="genre-tile"
-                key={genre.name}
+                key={genre.id}
                 onClick={() => onOpenPage(moodPage(genre.name))}
                 type="button"
               >

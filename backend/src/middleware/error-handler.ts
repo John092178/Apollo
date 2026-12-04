@@ -26,6 +26,23 @@ export function errorHandler(
     })
   }
 
+  if (
+    "statusCode" in error &&
+    typeof error.statusCode === "number" &&
+    error.statusCode >= 400 &&
+    error.statusCode < 500
+  ) {
+    return reply.code(error.statusCode).send({
+      error: {
+        code:
+          "code" in error && typeof error.code === "string"
+            ? error.code
+            : "REQUEST_ERROR",
+        message: error.message,
+      },
+    })
+  }
+
   request.log.error(error)
   return reply.code(500).send({
     error: {

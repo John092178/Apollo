@@ -30,12 +30,14 @@ export type NightlyMix = {
   image: string
 }
 
-export type PageId = "home" | "search" | "library" | "liked" | "recently-played" | "discover" | "nightly-mixes" | "mood" | "playlist"
+export type PageId = "home" | "search" | "library" | "liked" | "recently-played" | "discover" | "nightly-mixes" | "albums" | "mood" | "playlist"
 
 export type AppPage = {
   id: PageId
 
   title: string
+
+  playlistId?: string
 }
 
 export const destinations = {
@@ -53,7 +55,13 @@ export const destinations = {
 
   nightlyMixes: { id: "nightly-mixes", title: "Your nightly mixes" },
 
-  moonlitMelodies: { id: "playlist", title: "Moonlit Melodies" },
+  albums: { id: "albums", title: "Albums" },
+
+  moonlitMelodies: {
+    id: "playlist",
+    title: "Moonlit Melodies",
+    playlistId: "moonlit-melodies",
+  },
 } as const satisfies Record<string, AppPage>
 
 export function moodPage(title: string): AppPage {
