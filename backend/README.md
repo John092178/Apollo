@@ -71,6 +71,7 @@ backend/
 │   │   ├── auth/              # Login/register/me scaffold
 │   │   ├── catalog/           # Tracks, genres, mixes
 │   │   ├── library/           # Liked songs + recently played
+│   │   ├── live/              # Deezer preview-track fetch + cache
 │   │   ├── playlists/         # Playlist CRUD scaffold
 │   │   ├── search/            # Search across all content
 │   │   └── streaming/         # Audio URL generation
@@ -94,7 +95,8 @@ The frontend is already wired to this API:
 1. `vite.config.ts` proxies `/api` to `http://localhost:4000` (override with `API_PROXY_TARGET`).
 2. `src/lib/api.ts` in the frontend wraps the endpoints and envelopes.
 3. Pages fetch catalog, library, playlists, and search data; likes, plays, playlist creation, and track add/remove write back to this API.
-4. If the API is offline, the UI keeps working from the bundled fallback in `src/data/catalog.ts`.
+4. `GET /api/live/tracks` fetches real Deezer preview audio and adds a **Live API Previews** playlist, which the frontend plays through an actual `<audio>` element.
+5. If the API is offline, the UI keeps working from the bundled fallback in `src/data/catalog.ts`.
 
 Set `VITE_API_URL` only if you want the frontend to call a different origin directly.
 

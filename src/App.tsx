@@ -76,6 +76,9 @@ export default function App() {
   const [catalogError, setCatalogError] = useState("")
   const [likedIds, setLikedIds] = useState<string[]>(staticCatalog.likedIds)
   const [recentIds, setRecentIds] = useState<string[]>(staticCatalog.recentIds)
+  const [liveStatus, setLiveStatus] = useState<"idle" | "loading" | "ready" | "error">(
+    "idle",
+  )
 
   const [currentTrackId, setCurrentTrackId] = useState<string | null>(
     staticCatalog.recentIds[0] ?? null,
@@ -88,6 +91,7 @@ export default function App() {
   const [repeat, setRepeat] = useState<RepeatMode>("off")
   const [progress, setProgress] = useState(0)
   const [volume, setVolume] = useState(72)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const [playlistData, setPlaylistData] = useState<PlaylistWithTracks | null>(
     null,
@@ -148,6 +152,60 @@ export default function App() {
         setCatalogError(
           reason instanceof Error ? reason.message : "The API is unreachable",
         )
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    setLiveStatus("loading")
+
+    api
+      .getLiveTracks()
+      .then((liveTracks) => {
+        if (cancelled) return
+        setLiveStatus("ready")
+        setCatalog((previous) => {
+          const known = new Set(previous.tracks.map((track) => track.id))
+          const mergedTracks = [
+            ...previous.tracks,
+            ...liveTracks.filter((track) => !known.has(track.id)),
+          ]
+          const livePlaylist = {
+            id: "live-previews",
+            title: "Live API Previews",
+            description:
+              "Real 30-second previews fetched live from the Deezer API to prove audio playback works.",
+            image:
+              liveTracks[0]?.image ??
+              "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=88",
+            alt: "Live API previews cover",
+            match: "Live from Deezer",
+            ownerId: "demo-user",
+            trackIds: liveTracks.map((track) => track.id),
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          }
+
+          const playlists = previous.playlists.some(
+            (playlist) => playlist.id === "live-previews",
+          )
+            ? previous.playlists.map((playlist) =>
+                playlist.id === "live-previews"
+                  ? { ...playlist, ...livePlaylist }
+                  : playlist,
+              )
+            : [livePlaylist, ...previous.playlists]
+
+          return { ...previous, tracks: mergedTracks, playlists }
+        })
+      })
+      .catch(() => {
+        if (cancelled) return
+        setLiveStatus("error")
       })
 
     return () => {
@@ -259,6 +317,13 @@ export default function App() {
     if (repeat === "one" && automatic) {
       setProgress(0)
       setIsPlaying(true)
+
+      const audio = audioRef.current
+      if (audio && currentTrack?.audioUrl) {
+        audio.currentTime = 0
+        void audio.play().catch(() => setIsPlaying(false))
+      }
+
       return
     }
 
@@ -291,6 +356,10 @@ export default function App() {
   function stepBack() {
     if (progress > 5) {
       setProgress(0)
+
+      const audio = audioRef.current
+      if (audio && currentTrack?.audioUrl) audio.currentTime = 0
+
       return
     }
 
@@ -308,7 +377,7 @@ export default function App() {
   advanceRef.current = advance
 
   useEffect(() => {
-    if (!isPlaying || !currentTrack) return
+    if (!isPlaying || !currentTrack || currentTrack.audioUrl) return
 
     const step = 100 / Math.max(1, currentTrack.durationSeconds)
     const timer = window.setInterval(() => {
@@ -325,6 +394,20 @@ export default function App() {
     return () => window.clearInterval(timer)
   }, [isPlaying, currentTrack])
 
+  function handleSeek(value: number) {
+    setProgress(value)
+
+    const audio = audioRef.current
+    if (audio && currentTrack?.audioUrl && Number.isFinite(audio.duration)) {
+      audio.currentTime = (value / 100) * audio.duration
+    }
+  }
+
+  function handleVolume(value: number) {
+    setVolume(value)
+    if (value > 0 && isMuted) setIsMuted(false)
+  }
+
   function togglePlay() {
     if (!currentTrack) {
       const first = resolveTracks(recentIds)[0] ?? catalog.tracks[0]
@@ -333,6 +416,57 @@ export default function App() {
     }
     setIsPlaying((playing) => !playing)
   }
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    audio.volume = (isMuted ? 0 : volume) / 100
+  }, [isMuted, volume])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    if (!currentTrack?.audioUrl) {
+      audio.pause()
+      audio.removeAttribute("src")
+      audio.load()
+      return
+    }
+
+    if (audio.src !== currentTrack.audioUrl) {
+      audio.src = currentTrack.audioUrl
+      audio.load()
+    }
+
+    if (isPlaying) {
+      void audio.play().catch(() => setIsPlaying(false))
+    } else {
+      audio.pause()
+    }
+  }, [currentTrack?.id, currentTrack?.audioUrl, isPlaying])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio || !currentTrack?.audioUrl) return
+
+    function updateProgress() {
+      if (!audio || !Number.isFinite(audio.duration)) return
+      setProgress((audio.currentTime / audio.duration) * 100)
+    }
+
+    function handleEnded() {
+      advanceRef.current(true)
+    }
+
+    audio.addEventListener("timeupdate", updateProgress)
+    audio.addEventListener("ended", handleEnded)
+    return () => {
+      audio.removeEventListener("timeupdate", updateProgress)
+      audio.removeEventListener("ended", handleEnded)
+    }
+  }, [currentTrack?.audioUrl])
 
   function cycleRepeat() {
     setRepeat((mode) =>
@@ -673,6 +807,13 @@ export default function App() {
               Showing bundled sample data — the dummy API is offline.
             </p>
           ) : null}
+          {liveStatus === "ready" ? (
+            <p className="api-banner live-banner">
+              <strong>Live audio ready.</strong> Open{" "}
+              <strong>Live API Previews</strong> in your library to play real
+              30-second tracks from the Deezer API.
+            </p>
+          ) : null}
           {pageContent}
         </div>
       </main>
@@ -696,14 +837,14 @@ export default function App() {
         onCycleRepeat={cycleRepeat}
         onNext={() => advance(false)}
         onPrevious={stepBack}
-        onProgress={setProgress}
+        onProgress={handleSeek}
         onToggleFullscreen={toggleFullscreen}
         onToggleLiked={() => currentTrack && toggleLike(currentTrack)}
         onToggleMuted={() => setIsMuted((muted) => !muted)}
         onTogglePlay={togglePlay}
         onToggleQueue={() => setIsQueueOpen((open) => !open)}
         onToggleShuffle={() => setIsShuffle((shuffle) => !shuffle)}
-        onVolume={setVolume}
+        onVolume={handleVolume}
         progress={progress}
         repeat={repeat}
         track={currentTrack}
@@ -734,6 +875,8 @@ export default function App() {
           track={moreTrack}
         />
       ) : null}
+
+      <audio ref={audioRef} preload="metadata" />
     </div>
   )
 }

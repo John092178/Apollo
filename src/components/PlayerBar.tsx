@@ -70,7 +70,12 @@ export default function PlayerBar({
             <img alt={track.alt} src={track.image} />
             <div>
               <strong>{track.title}</strong>
-              <span>{track.artist}</span>
+              <span>
+                {track.artist}
+                {track.source === "live" ? (
+                  <em className="live-tag">Deezer preview</em>
+                ) : null}
+              </span>
             </div>
             <button
               aria-label={isLiked ? "Remove from liked songs" : "Add to liked songs"}

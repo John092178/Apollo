@@ -87,7 +87,12 @@ export default function TrackList({
                 <strong className={isCurrent ? "current" : undefined}>
                   {track.title}
                 </strong>
-                <span>{track.artist}</span>
+                <span>
+                  {track.artist}
+                  {track.source === "live" ? (
+                    <em className="live-tag">Live</em>
+                  ) : null}
+                </span>
               </div>
               <span className="track-album">{track.album}</span>
               <button

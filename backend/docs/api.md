@@ -38,6 +38,7 @@ Errors use:
 | GET | `/catalog/genres` | Mood and genre tiles |
 | GET | `/catalog/mixes` | Nightly mixes |
 | GET | `/catalog/albums` | Albums in the demo library |
+| GET | `/live/tracks` | Fetches 30-second preview tracks from Deezer into the store |
 | GET | `/library/liked` | Liked tracks |
 | PUT | `/library/liked/:id` | Like a track |
 | DELETE | `/library/liked/:id` | Unlike a track |
@@ -55,6 +56,7 @@ Errors use:
 ## Current implementation status
 
 - Routes currently read/write an in-memory store in `src/data/store.ts`.
+- `GET /live/tracks` calls the Deezer search API, caches previews for 10 minutes, and upserts the tracks plus a `live-previews` playlist into the store.
 - PostgreSQL schema and seed SQL are provided in `db/`.
 - `src/db/client.ts` is ready for the first database-backed route.
 - Auth is scaffolded; replace `src/modules/auth/auth.service.ts` before production.

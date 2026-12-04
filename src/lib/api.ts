@@ -11,6 +11,8 @@ export type Track = {
   alt: string
   liked: boolean
   storageKey?: string
+  audioUrl?: string
+  source?: "demo" | "live"
 }
 
 export type Playlist = {
@@ -133,6 +135,10 @@ export const api = {
       likedIds: liked.map((track) => track.id),
       recentIds: recent.map((track) => track.id),
     }
+  },
+
+  getLiveTracks(): Promise<Track[]> {
+    return request<Track[]>("/live/tracks")
   },
 
   getPlaylist(id: string): Promise<PlaylistWithTracks> {

@@ -11,6 +11,8 @@ export type Track = {
   alt: string
   liked: boolean
   storageKey?: string
+  audioUrl?: string
+  source?: "demo" | "live"
 }
 
 export type Playlist = {
