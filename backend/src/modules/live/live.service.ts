@@ -12,7 +12,14 @@ type DeezerResult = {
   preview?: string
 }
 
-const queries = ["Tycho Awake", "Nils Frahm Says"]
+const queries = [
+  "Tycho Awake",
+  "Nils Frahm Says",
+  "Nujabes Feather",
+  "Jinsang Affection",
+  "Idealism Controlla",
+  "Saib Sakura",
+]
 const cacheDurationMs = 10 * 60 * 1000
 
 let cache: { fetchedAt: number; tracks: Track[] } | null = null
