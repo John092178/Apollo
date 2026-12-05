@@ -13,9 +13,11 @@ A dark, night-themed music player UI designed in Figma Make and built with React
 
 ## Getting started
     pnpm install
-    pnpm dev
+    pnpm dev:all
 
-Then open http://localhost:8443
+Then open http://localhost:8443. `dev:all` starts both the Vite frontend and the Fastify API and stops both when you press Ctrl+C.
+
+If you prefer separate terminals, run `pnpm dev` here for the frontend and follow the backend steps below.
 
 ## Dummy backend API
 
