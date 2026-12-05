@@ -76,9 +76,6 @@ export default function App() {
   const [catalogError, setCatalogError] = useState("")
   const [likedIds, setLikedIds] = useState<string[]>(staticCatalog.likedIds)
   const [recentIds, setRecentIds] = useState<string[]>(staticCatalog.recentIds)
-  const [liveStatus, setLiveStatus] = useState<"idle" | "loading" | "ready" | "error">(
-    "idle",
-  )
 
   const [currentTrackId, setCurrentTrackId] = useState<string | null>(
     staticCatalog.recentIds[0] ?? null,
@@ -161,13 +158,11 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false
-    setLiveStatus("loading")
 
     api
       .getLiveTracks()
       .then((liveTracks) => {
         if (cancelled) return
-        setLiveStatus("ready")
         setCatalog((previous) => {
           const known = new Set(previous.tracks.map((track) => track.id))
           const mergedTracks = [
@@ -204,8 +199,7 @@ export default function App() {
         })
       })
       .catch(() => {
-        if (cancelled) return
-        setLiveStatus("error")
+        // Live previews are optional; the bundled catalog still works.
       })
 
     return () => {
@@ -805,13 +799,6 @@ export default function App() {
           {catalogSource === "static" && catalogError ? (
             <p className="api-banner">
               Showing bundled sample data — the dummy API is offline.
-            </p>
-          ) : null}
-          {liveStatus === "ready" ? (
-            <p className="api-banner live-banner">
-              <strong>Live audio ready.</strong> Open{" "}
-              <strong>Live API Previews</strong> in your library to play real
-              30-second tracks from the Deezer API.
             </p>
           ) : null}
           {pageContent}

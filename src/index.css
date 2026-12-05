@@ -1698,16 +1698,6 @@ input[type="range"]:hover::-webkit-slider-thumb {
   color: #d8d2ff;
 }
 
-.api-banner.live-banner {
-  border-color: rgba(93, 211, 158, 0.28);
-  background: rgba(45, 156, 108, 0.12);
-  color: #9fe3c1;
-}
-
-.api-banner.live-banner strong {
-  color: #d2f6e4;
-}
-
 .live-tag {
   display: inline-block;
   margin-left: 7px;
