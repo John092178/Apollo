@@ -1,16 +1,44 @@
 import Icon from "../components/Icon"
 import TrackList from "../components/TrackList"
-import { likedSongs } from "../data/tracks"
+import type { Track } from "../lib/api"
+import { formatDuration, formatSongCount } from "../lib/format"
 
 export default function LikedSongsPage({
+  tracks,
+  currentId,
   isPlaying,
-  onPlay,
+  likedIds,
+  onPlayTrack,
   onTogglePlay,
+  onToggleLike,
+  onMoreTrack,
 }: {
+  tracks: Track[]
+  currentId: string | null
   isPlaying: boolean
-  onPlay: () => void
+  likedIds: string[]
+  onPlayTrack: (track: Track, queue?: Track[]) => void
   onTogglePlay: () => void
+  onToggleLike: (track: Track) => void
+  onMoreTrack: (track: Track) => void
 }) {
+  const totalSeconds = tracks.reduce(
+    (sum, track) => sum + track.durationSeconds,
+    0,
+  )
+  const isCurrentInList = tracks.some((track) => track.id === currentId)
+
+  function handlePlay() {
+    if (isCurrentInList) onTogglePlay()
+    else if (tracks[0]) onPlayTrack(tracks[0], tracks)
+  }
+
+  function handleShuffle() {
+    if (tracks.length === 0) return
+    const shuffled = [...tracks].sort(() => Math.random() - 0.5)
+    onPlayTrack(shuffled[0], shuffled)
+  }
+
   return (
     <>
       <section aria-label="Liked Songs" className="page-hero">
@@ -25,25 +53,28 @@ export default function LikedSongsPage({
             next to long-time favorites.
           </p>
           <p className="page-meta">
-            <span>128 songs</span>
+            <span>{formatSongCount(tracks.length)}</span>
             <span aria-hidden="true">·</span>
-            <span>About 9 hr 30 min</span>
+            <span>{formatDuration(totalSeconds)}</span>
           </p>
         </div>
       </section>
 
       <div className="playlist-controls">
         <button
-          aria-label={isPlaying ? "Pause Liked Songs" : "Play Liked Songs"}
+          aria-label={isPlaying && isCurrentInList ? "Pause Liked Songs" : "Play Liked Songs"}
           className="big-play"
-          onClick={onTogglePlay}
+          disabled={tracks.length === 0}
+          onClick={handlePlay}
           type="button"
         >
-          <Icon name={isPlaying ? "pause" : "play"} />
+          <Icon name={isPlaying && isCurrentInList ? "pause" : "play"} />
         </button>
         <button
           aria-label="Shuffle Liked Songs"
           className="icon-button"
+          disabled={tracks.length === 0}
+          onClick={handleShuffle}
           type="button"
         >
           <Icon name="shuffle" />
@@ -52,10 +83,14 @@ export default function LikedSongsPage({
       </div>
 
       <TrackList
+        currentId={currentId}
         isPlaying={isPlaying}
-        onPlay={onPlay}
+        likedIds={likedIds}
+        onPlayTrack={onPlayTrack}
+        onToggleLike={onToggleLike}
         onTogglePlay={onTogglePlay}
-        tracks={likedSongs}
+        onMore={onMoreTrack}
+        tracks={tracks}
       />
     </>
   )

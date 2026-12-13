@@ -1,4 +1,6 @@
 import { destinations, type AppPage, type PageId } from "../data/tracks";
+import type { Playlist } from "../lib/api";
+import { formatSongCount } from "../lib/format";
 import Icon, { type IconName } from "./Icon";
 
 const primaryNav: { page: AppPage; icon: IconName }[] = [
@@ -9,10 +11,20 @@ const primaryNav: { page: AppPage; icon: IconName }[] = [
 
 export default function Sidebar({
   activeId,
+  activePlaylistId,
+  likedCount,
+  playlists,
   onOpenPage,
+  onOpenPlaylist,
+  onCreatePlaylist,
 }: {
   activeId: PageId;
+  activePlaylistId?: string;
+  likedCount: number;
+  playlists: Playlist[];
   onOpenPage: (page: AppPage) => void;
+  onOpenPlaylist: (playlist: Playlist) => void;
+  onCreatePlaylist: () => void;
 }) {
   return (
     <aside className="sidebar">
@@ -58,7 +70,12 @@ export default function Sidebar({
       <div className="sidebar-rule" />
       <div className="library-heading">
         <span>Your collection</span>
-        <button aria-label="Create playlist" className="icon-button subtle" type="button">
+        <button
+          aria-label="Create playlist"
+          className="icon-button subtle"
+          onClick={onCreatePlaylist}
+          type="button"
+        >
           <Icon name="plus" />
         </button>
       </div>
@@ -73,9 +90,34 @@ export default function Sidebar({
         </span>
         <span>
           <strong>Liked Songs</strong>
-          <small>Playlist · 128 songs</small>
+          <small>Playlist · {formatSongCount(likedCount)}</small>
         </span>
       </button>
+
+      <div className="collection-list">
+        {playlists.map((playlist) => {
+          const isActive =
+            activeId === "playlist" && activePlaylistId === playlist.id;
+
+          return (
+            <button
+              aria-current={isActive ? "page" : undefined}
+              className={isActive ? "collection-item active" : "collection-item"}
+              key={playlist.id}
+              onClick={() => onOpenPlaylist(playlist)}
+              type="button"
+            >
+              <img alt="" className="collection-thumb" src={playlist.image} />
+              <span>
+                <strong>{playlist.title}</strong>
+                <small>
+                  Playlist · {formatSongCount(playlist.trackIds.length)}
+                </small>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       <div className="sidebar-footer">
         <span>Privacy</span>

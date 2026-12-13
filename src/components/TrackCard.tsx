@@ -6,6 +6,10 @@ type Openable = {
   onOpen?: () => void
 }
 
+type Moreable = {
+  onMore?: () => void
+}
+
 function openable(onOpen: () => void) {
   return {
     onClick: onOpen,
@@ -21,30 +25,36 @@ function openable(onOpen: () => void) {
   }
 }
 
-type TrackCardProps = {
-  variant: "recent"
-  title: string
-  artist: string
-  image: string
-  alt: string
-  playing?: boolean
-  onPlay: () => void
-} & Openable | {
-  variant: "discover"
-  title: string
-  description: string
-  image: string
-  alt: string
-  match: string
-  onPlay: () => void
-} & Openable | {
-  variant: "mix"
-  number: string
-  title: string
-  artists: string
-  image: string
-  onPlay: () => void
-} & Openable
+type TrackCardProps =
+  | ({
+      variant: "recent"
+      title: string
+      artist: string
+      image: string
+      alt: string
+      playing?: boolean
+      onPlay: () => void
+    } & Openable &
+      Moreable)
+  | ({
+      variant: "discover"
+      title: string
+      description: string
+      image: string
+      alt: string
+      match: string
+      onPlay: () => void
+    } & Openable &
+      Moreable)
+  | ({
+      variant: "mix"
+      number: number
+      title: string
+      artists: string
+      image: string
+      onPlay: () => void
+    } & Openable &
+      Moreable)
 
 export default function TrackCard(props: TrackCardProps) {
   const openProps = props.onOpen ? openable(props.onOpen) : {}
@@ -80,7 +90,9 @@ export default function TrackCard(props: TrackCardProps) {
     return (
       <article className="mix-card" {...openProps}>
         <img alt="" src={props.image} />
-        <span className="mix-number">{props.number}</span>
+        <span className="mix-number">
+          {String(props.number).padStart(2, "0")}
+        </span>
         <div className="mix-copy">
           <h3>{props.title}</h3>
           <p>{props.artists}</p>
@@ -125,7 +137,10 @@ export default function TrackCard(props: TrackCardProps) {
         <button
           aria-label={`More options for ${props.title}`}
           className="more-button"
-          onClick={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.stopPropagation()
+            props.onMore?.()
+          }}
           type="button"
         >
           <span />

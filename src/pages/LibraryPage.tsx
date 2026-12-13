@@ -2,25 +2,34 @@ import { useState } from "react"
 import Icon from "../components/Icon"
 import SectionHeader from "../components/SectionHeader"
 import TrackCard from "../components/TrackCard"
-import {
-  destinations,
-  discoveries,
-  libraryAlbums,
-  moodPage,
-  nightlyMixes,
-  type AppPage,
-} from "../data/tracks"
+import type { Album, Mix, Playlist } from "../lib/api"
+import { formatSongCount } from "../lib/format"
+import { destinations, type AppPage } from "../data/tracks"
 
 const libraryFilters = ["All", "Playlists", "Mixes", "Albums"] as const
 
 type LibraryFilter = typeof libraryFilters[number]
 
 export default function LibraryPage({
+  playlists,
+  mixes,
+  albums,
+  likedCount,
   onOpenPage,
-  onPlay,
+  onOpenPlaylist,
+  onPlayPlaylist,
+  onPlayMix,
+  onPlayAlbum,
 }: {
+  playlists: Playlist[]
+  mixes: Mix[]
+  albums: Album[]
+  likedCount: number
   onOpenPage: (page: AppPage) => void
-  onPlay: () => void
+  onOpenPlaylist: (playlist: Playlist) => void
+  onPlayPlaylist: (playlist: Playlist) => void
+  onPlayMix: (mix: Mix) => void
+  onPlayAlbum: (album: Album) => void
 }) {
   const [filter, setFilter] = useState<LibraryFilter>("All")
 
@@ -51,7 +60,7 @@ export default function LibraryPage({
       {filter === "All" || filter === "Playlists" ? (
         <section className="page-section">
           <SectionHeader
-            actionLabel="Show all"
+            actionLabel="Liked songs"
             onAction={() => onOpenPage(destinations.liked)}
             subtitle="Playlists you’ve built and followed"
             title="Playlists"
@@ -68,27 +77,18 @@ export default function LibraryPage({
               <div className="card-copy">
                 <div>
                   <h3>Liked Songs</h3>
-                  <p>Playlist · 128 songs</p>
+                  <p>Playlist · {formatSongCount(likedCount)}</p>
                 </div>
               </div>
             </button>
-            <TrackCard
-              alt="Moonlit Melodies playlist cover"
-              artist="Made for you"
-              image="https://images.unsplash.com/photo-1611361513918-eee28c9d96a4?auto=format&fit=crop&w=600&q=88"
-              onOpen={() => onOpenPage(destinations.moonlitMelodies)}
-              onPlay={onPlay}
-              title="Moonlit Melodies"
-              variant="recent"
-            />
-            {discoveries.map((playlist) => (
+            {playlists.map((playlist) => (
               <TrackCard
                 alt={playlist.alt}
-                artist={playlist.description}
+                artist={`${formatSongCount(playlist.trackIds.length)} · ${playlist.match ?? "Playlist"}`}
                 image={playlist.image}
-                key={playlist.title}
-                onOpen={() => onOpenPage(moodPage(playlist.title))}
-                onPlay={onPlay}
+                key={playlist.id}
+                onOpen={() => onOpenPlaylist(playlist)}
+                onPlay={() => onPlayPlaylist(playlist)}
                 title={playlist.title}
                 variant="recent"
               />
@@ -107,14 +107,14 @@ export default function LibraryPage({
             title="Nightly mixes"
           />
           <div className="mix-grid">
-            {nightlyMixes.map((mix) => (
+            {mixes.map((mix) => (
               <TrackCard
                 artists={mix.artists}
                 image={mix.image}
-                key={mix.title}
-                onOpen={() => onOpenPage(destinations.nightlyMixes)}
-                onPlay={onPlay}
+                key={mix.id}
                 number={mix.number}
+                onOpen={() => onOpenPage(destinations.nightlyMixes)}
+                onPlay={() => onPlayMix(mix)}
                 title={mix.title}
                 variant="mix"
               />
@@ -127,19 +127,19 @@ export default function LibraryPage({
         <section className="page-section">
           <SectionHeader
             actionLabel="Show all"
-            onAction={() => onOpenPage(moodPage("Albums"))}
+            onAction={() => onOpenPage(destinations.albums)}
             subtitle="Full records from the artists you keep close"
             title="Albums"
           />
           <div className="card-grid">
-            {libraryAlbums.map((album) => (
+            {albums.map((album) => (
               <TrackCard
                 alt={album.alt}
                 artist={album.artist}
                 image={album.image}
-                key={album.title}
-                onOpen={() => onOpenPage(moodPage(album.title))}
-                onPlay={onPlay}
+                key={album.id}
+                onOpen={() => onPlayAlbum(album)}
+                onPlay={() => onPlayAlbum(album)}
                 title={album.title}
                 variant="recent"
               />

@@ -1,0 +1,511 @@
+{
+  "tracks": [
+    {
+      "id": "midnight-reverie",
+      "title": "Midnight Reverie",
+      "artist": "Aria Sol",
+      "album": "Nightfall EP",
+      "duration": "4:12",
+      "durationSeconds": 252,
+      "image": "https://images.unsplash.com/photo-1619045119136-349759036541?auto=format&fit=crop&w=600&q=88",
+      "alt": "Street light silhouetted against a purple evening sky",
+      "liked": true,
+      "storageKey": "tracks/midnight-reverie.m4a"
+    },
+    {
+      "id": "soft-horizons",
+      "title": "Soft Horizons",
+      "artist": "Luna Coast",
+      "album": "Tide Lines",
+      "duration": "3:48",
+      "durationSeconds": 228,
+      "image": "https://images.unsplash.com/photo-1588864771943-0f8a0c0c04dd?auto=format&fit=crop&w=600&q=88",
+      "alt": "Warm sunset light above a soft layer of clouds",
+      "liked": true,
+      "storageKey": "tracks/soft-horizons.m4a"
+    },
+    {
+      "id": "quiet-hours",
+      "title": "Quiet Hours",
+      "artist": "Noah Vale",
+      "album": "Aftercurfew",
+      "duration": "5:02",
+      "durationSeconds": 302,
+      "image": "https://images.unsplash.com/photo-1614989799749-6c1e704dca56?auto=format&fit=crop&w=600&q=88",
+      "alt": "Bright full moon floating in a deep night sky",
+      "liked": true,
+      "storageKey": "tracks/quiet-hours.m4a"
+    },
+    {
+      "id": "drift",
+      "title": "Drift",
+      "artist": "Mira Lane",
+      "album": "Undertow",
+      "duration": "3:57",
+      "durationSeconds": 237,
+      "image": "https://images.unsplash.com/photo-1651249098113-6b6c64c14a24?auto=format&fit=crop&w=600&q=88",
+      "alt": "A solitary figure standing by the sea at dusk",
+      "liked": true,
+      "storageKey": "tracks/drift.m4a"
+    },
+    {
+      "id": "paper-moons",
+      "title": "Paper Moons",
+      "artist": "Ivy Shaw",
+      "album": "Semaphore",
+      "duration": "4:21",
+      "durationSeconds": 261,
+      "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=160&q=88",
+      "alt": "A vintage microphone in soft light",
+      "liked": true,
+      "storageKey": "tracks/paper-moons.m4a"
+    },
+    {
+      "id": "glasshouse",
+      "title": "Glasshouse",
+      "artist": "Elowen",
+      "album": "Vessel",
+      "duration": "3:33",
+      "durationSeconds": 213,
+      "image": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=160&q=88",
+      "alt": "Sheet music open on a piano",
+      "liked": true,
+      "storageKey": "tracks/glasshouse.m4a"
+    },
+    {
+      "id": "neon-tide",
+      "title": "Neon Tide",
+      "artist": "Kite & Ash",
+      "album": "Harbor Lights",
+      "duration": "4:44",
+      "durationSeconds": 284,
+      "image": "https://images.unsplash.com/photo-1458560871784-56d23406c091?auto=format&fit=crop&w=160&q=88",
+      "alt": "A pink neon sign glowing in the dark",
+      "liked": true,
+      "storageKey": "tracks/neon-tide.m4a"
+    },
+    {
+      "id": "slow-aurora",
+      "title": "Slow Aurora",
+      "artist": "Junia",
+      "album": "First Light",
+      "duration": "5:18",
+      "durationSeconds": 318,
+      "image": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=160&q=88",
+      "alt": "Stage lights cutting through concert haze",
+      "liked": true,
+      "storageKey": "tracks/slow-aurora.m4a"
+    },
+    {
+      "id": "static-bloom",
+      "title": "Static Bloom",
+      "artist": "Aster Grove",
+      "album": "Nocturnes",
+      "duration": "3:26",
+      "durationSeconds": 206,
+      "image": "https://images.unsplash.com/photo-1754403754631-75ccec6ca1ed?auto=format&fit=crop&w=160&q=88",
+      "alt": "Flowing violet lines against a black background",
+      "liked": true,
+      "storageKey": "tracks/static-bloom.m4a"
+    },
+    {
+      "id": "hollow-city",
+      "title": "Hollow City",
+      "artist": "Ren Mora",
+      "album": "Ultraviolet",
+      "duration": "4:03",
+      "durationSeconds": 243,
+      "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=160&q=88",
+      "alt": "Hands adjusting knobs on a DJ mixer",
+      "liked": true,
+      "storageKey": "tracks/hollow-city.m4a"
+    },
+    {
+      "id": "lavender-dust",
+      "title": "Lavender Dust",
+      "artist": "Sable Fields",
+      "album": "Evening Falls",
+      "duration": "3:52",
+      "durationSeconds": 232,
+      "image": "https://images.unsplash.com/photo-1663076128090-ca2a82da1a5c?auto=format&fit=crop&w=160&q=88",
+      "alt": "A smooth purple and orange shape on a dark background",
+      "liked": true,
+      "storageKey": "tracks/lavender-dust.m4a"
+    },
+    {
+      "id": "weightless",
+      "title": "Weightless",
+      "artist": "Odessa Ray",
+      "album": "Low Orbit",
+      "duration": "6:09",
+      "durationSeconds": 369,
+      "image": "https://images.unsplash.com/photo-1663720409030-db1596ba30a0?auto=format&fit=crop&w=160&q=88",
+      "alt": "Blue hour gradient over calm water",
+      "liked": true,
+      "storageKey": "tracks/weightless.m4a"
+    },
+    {
+      "id": "ember-light",
+      "title": "Ember Light",
+      "artist": "Iris Vale",
+      "album": "North Sky",
+      "duration": "4:15",
+      "durationSeconds": 255,
+      "image": "https://images.unsplash.com/photo-1758391407785-4e0ef1831f87?auto=format&fit=crop&w=160&q=88",
+      "alt": "Deep indigo abstract texture",
+      "liked": false,
+      "storageKey": "tracks/ember-light.m4a"
+    },
+    {
+      "id": "silver-lining",
+      "title": "Silver Lining",
+      "artist": "Halo Mere",
+      "album": "Daybreak",
+      "duration": "3:59",
+      "durationSeconds": 239,
+      "image": "https://images.unsplash.com/photo-1518162899679-9c6f9c4b037c?auto=format&fit=crop&w=160&q=88",
+      "alt": "Soft violet gradient light",
+      "liked": false,
+      "storageKey": "tracks/silver-lining.m4a"
+    },
+    {
+      "id": "ultramarine",
+      "title": "Ultramarine",
+      "artist": "Kaia Bloom",
+      "album": "Deep Field",
+      "duration": "5:26",
+      "durationSeconds": 326,
+      "image": "https://images.unsplash.com/photo-1663720409030-db1596ba30a0?auto=format&fit=crop&w=160&q=88",
+      "alt": "Blue hour gradient over calm water",
+      "liked": false,
+      "storageKey": "tracks/ultramarine.m4a"
+    },
+    {
+      "id": "night-swim",
+      "title": "Night Swim",
+      "artist": "Echo Vale",
+      "album": "Tidewater",
+      "duration": "3:47",
+      "durationSeconds": 227,
+      "image": "https://images.unsplash.com/photo-1663076128090-ca2a82da1a5c?auto=format&fit=crop&w=160&q=88",
+      "alt": "A smooth purple and orange shape on a dark background",
+      "liked": false,
+      "storageKey": "tracks/night-swim.m4a"
+    },
+    {
+      "id": "candle-smoke",
+      "title": "Candle Smoke",
+      "artist": "Marnie Fox",
+      "album": "Wick",
+      "duration": "4:31",
+      "durationSeconds": 271,
+      "image": "https://images.unsplash.com/photo-1458560871784-56d23406c091?auto=format&fit=crop&w=160&q=88",
+      "alt": "A pink neon sign glowing in the dark",
+      "liked": false,
+      "storageKey": "tracks/candle-smoke.m4a"
+    },
+    {
+      "id": "far-signal",
+      "title": "Far Signal",
+      "artist": "Orion Crest",
+      "album": "Beacon",
+      "duration": "3:22",
+      "durationSeconds": 202,
+      "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=160&q=88",
+      "alt": "Hands adjusting knobs on a DJ mixer",
+      "liked": false,
+      "storageKey": "tracks/far-signal.m4a"
+    },
+    {
+      "id": "velvet-hour",
+      "title": "Velvet Hour",
+      "artist": "Simone Ward",
+      "album": "Dusk EP",
+      "duration": "4:07",
+      "durationSeconds": 247,
+      "image": "https://images.unsplash.com/photo-1663970206537-2d24183b59c6?auto=format&fit=crop&w=160&q=88",
+      "alt": "Layered purple hills beneath a glowing gradient sky",
+      "liked": false,
+      "storageKey": "tracks/velvet-hour.m4a"
+    },
+    {
+      "id": "half-moon",
+      "title": "Half Moon",
+      "artist": "The Nightcaps",
+      "album": "Phases",
+      "duration": "3:38",
+      "durationSeconds": 218,
+      "image": "https://images.unsplash.com/photo-1614989799749-6c1e704dca56?auto=format&fit=crop&w=160&q=88",
+      "alt": "Bright full moon floating in a deep night sky",
+      "liked": false,
+      "storageKey": "tracks/half-moon.m4a"
+    },
+    {
+      "id": "low-tide",
+      "title": "Low Tide",
+      "artist": "Mira Lane",
+      "album": "Undertow",
+      "duration": "3:57",
+      "durationSeconds": 237,
+      "image": "https://images.unsplash.com/photo-1588864771943-0f8a0c0c04dd?auto=format&fit=crop&w=160&q=88",
+      "alt": "Warm sunset light above a soft layer of clouds",
+      "liked": false,
+      "storageKey": "tracks/low-tide.m4a"
+    },
+    {
+      "id": "after-the-rain",
+      "title": "After the Rain",
+      "artist": "Cleo Moon",
+      "album": "Petrichor",
+      "duration": "5:44",
+      "durationSeconds": 344,
+      "image": "https://images.unsplash.com/photo-1682100615199-1bf3453dc910?auto=format&fit=crop&w=160&q=88",
+      "alt": "Purple mountains and stars in a blue night landscape",
+      "liked": false,
+      "storageKey": "tracks/after-the-rain.m4a"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "moonlit-melodies",
+      "title": "Moonlit Melodies",
+      "description": "Slow down with dreamy textures, mellow rhythms, and songs that glow after dark.",
+      "image": "https://images.unsplash.com/photo-1611361513918-eee28c9d96a4?auto=format&fit=crop&w=600&q=88",
+      "alt": "Moonlit Melodies playlist cover",
+      "match": "Made for you",
+      "ownerId": "demo-user",
+      "trackIds": [
+        "midnight-reverie",
+        "ember-light",
+        "silver-lining",
+        "ultramarine",
+        "night-swim",
+        "candle-smoke",
+        "far-signal",
+        "slow-aurora",
+        "velvet-hour",
+        "half-moon",
+        "low-tide",
+        "after-the-rain"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "velvet-skies",
+      "title": "Velvet Skies",
+      "description": "Dream pop and soft electronic",
+      "image": "https://images.unsplash.com/photo-1663970206537-2d24183b59c6?auto=format&fit=crop&w=600&q=88",
+      "alt": "Layered purple hills beneath a glowing gradient sky",
+      "match": "94% match",
+      "ownerId": "demo-user",
+      "trackIds": [
+        "midnight-reverie",
+        "soft-horizons",
+        "quiet-hours",
+        "drift",
+        "paper-moons"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "afterglow",
+      "title": "Afterglow",
+      "description": "Warm synths for the late hours",
+      "image": "https://images.unsplash.com/photo-1663076128090-ca2a82da1a5c?auto=format&fit=crop&w=600&q=88",
+      "alt": "A smooth purple and orange shape on a dark background",
+      "match": "Made for you",
+      "ownerId": "demo-user",
+      "trackIds": [
+        "drift",
+        "paper-moons",
+        "glasshouse",
+        "neon-tide",
+        "slow-aurora"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "astral-drift",
+      "title": "Astral Drift",
+      "description": "Ambient worlds without edges",
+      "image": "https://images.unsplash.com/photo-1682100615199-1bf3453dc910?auto=format&fit=crop&w=600&q=88",
+      "alt": "Purple mountains and stars in a blue night landscape",
+      "match": "New mix",
+      "ownerId": "demo-user",
+      "trackIds": [
+        "neon-tide",
+        "slow-aurora",
+        "static-bloom",
+        "hollow-city",
+        "lavender-dust"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "slow-motion",
+      "title": "Slow Motion",
+      "description": "Downtempo beats and deep calm",
+      "image": "https://images.unsplash.com/photo-1754403754631-75ccec6ca1ed?auto=format&fit=crop&w=600&q=88",
+      "alt": "Flowing violet lines against a black background",
+      "match": "88% match",
+      "ownerId": "demo-user",
+      "trackIds": [
+        "hollow-city",
+        "lavender-dust",
+        "weightless",
+        "ember-light",
+        "silver-lining"
+      ],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "mixes": [
+    {
+      "id": "indigo-mix",
+      "title": "Indigo Mix",
+      "artists": "Ólafur Arnalds, Hania Rani, Nils Frahm",
+      "image": "https://images.unsplash.com/photo-1758391407785-4e0ef1831f87?auto=format&fit=crop&w=320&q=88",
+      "number": 1,
+      "trackIds": [
+        "midnight-reverie",
+        "soft-horizons",
+        "quiet-hours",
+        "drift",
+        "paper-moons"
+      ]
+    },
+    {
+      "id": "violet-mix",
+      "title": "Violet Mix",
+      "artists": "Men I Trust, The Marías, Rhye",
+      "image": "https://images.unsplash.com/photo-1518162899679-9c6f9c4b037c?auto=format&fit=crop&w=320&q=88",
+      "number": 2,
+      "trackIds": [
+        "quiet-hours",
+        "drift",
+        "paper-moons",
+        "glasshouse",
+        "neon-tide"
+      ]
+    },
+    {
+      "id": "blue-hour-mix",
+      "title": "Blue Hour Mix",
+      "artists": "Tycho, Bonobo, Kiasmos",
+      "image": "https://images.unsplash.com/photo-1663720409030-db1596ba30a0?auto=format&fit=crop&w=320&q=88",
+      "number": 3,
+      "trackIds": [
+        "paper-moons",
+        "glasshouse",
+        "neon-tide",
+        "slow-aurora",
+        "static-bloom"
+      ]
+    }
+  ],
+  "genres": [
+    {
+      "id": "midnight-chill",
+      "name": "Midnight Chill",
+      "image": "https://images.unsplash.com/photo-1611361513918-eee28c9d96a4?auto=format&fit=crop&w=600&q=88",
+      "alt": "Soft moonlight over a dreamy landscape"
+    },
+    {
+      "id": "deep-focus",
+      "name": "Deep Focus",
+      "image": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=600&q=88",
+      "alt": "Sheet music open on a piano"
+    },
+    {
+      "id": "late-night-lo-fi",
+      "name": "Late Night Lo-Fi",
+      "image": "https://images.unsplash.com/photo-1499415479124-43c32433a620?auto=format&fit=crop&w=600&q=88",
+      "alt": "Headphones resting on a desk in warm light"
+    },
+    {
+      "id": "sleep-soundscapes",
+      "name": "Sleep Soundscapes",
+      "image": "https://images.unsplash.com/photo-1614989799749-6c1e704dca56?auto=format&fit=crop&w=600&q=88",
+      "alt": "Bright full moon floating in a deep night sky"
+    },
+    {
+      "id": "dream-pop",
+      "name": "Dream Pop",
+      "image": "https://images.unsplash.com/photo-1663970206537-2d24183b59c6?auto=format&fit=crop&w=600&q=88",
+      "alt": "Layered purple hills beneath a glowing gradient sky"
+    },
+    {
+      "id": "ambient",
+      "name": "Ambient",
+      "image": "https://images.unsplash.com/photo-1682100615199-1bf3453dc910?auto=format&fit=crop&w=600&q=88",
+      "alt": "Purple mountains and stars in a blue night landscape"
+    },
+    {
+      "id": "electronic",
+      "name": "Electronic",
+      "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=88",
+      "alt": "Hands adjusting knobs on a DJ mixer"
+    },
+    {
+      "id": "acoustic",
+      "name": "Acoustic",
+      "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=88",
+      "alt": "A vintage microphone in soft light"
+    }
+  ],
+  "albums": [
+    {
+      "id": "nightfall-ep",
+      "title": "Nightfall EP",
+      "artist": "Aria Sol",
+      "image": "https://images.unsplash.com/photo-1758391407785-4e0ef1831f87?auto=format&fit=crop&w=600&q=88",
+      "alt": "Deep indigo abstract texture"
+    },
+    {
+      "id": "tide-lines",
+      "title": "Tide Lines",
+      "artist": "Luna Coast",
+      "image": "https://images.unsplash.com/photo-1588864771943-0f8a0c0c04dd?auto=format&fit=crop&w=600&q=88",
+      "alt": "Warm sunset light above a soft layer of clouds"
+    },
+    {
+      "id": "aftercurfew",
+      "title": "Aftercurfew",
+      "artist": "Noah Vale",
+      "image": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=600&q=88",
+      "alt": "Stage lights cutting through concert haze"
+    },
+    {
+      "id": "undertow",
+      "title": "Undertow",
+      "artist": "Mira Lane",
+      "image": "https://images.unsplash.com/photo-1651249098113-6b6c64c14a24?auto=format&fit=crop&w=600&q=88",
+      "alt": "A solitary figure standing by the sea at dusk"
+    }
+  ],
+  "likedTrackIds": [
+    "midnight-reverie",
+    "soft-horizons",
+    "quiet-hours",
+    "drift",
+    "paper-moons",
+    "glasshouse",
+    "neon-tide",
+    "slow-aurora",
+    "static-bloom",
+    "hollow-city",
+    "lavender-dust",
+    "weightless"
+  ],
+  "recentlyPlayedIds": [
+    "midnight-reverie",
+    "soft-horizons",
+    "quiet-hours",
+    "drift"
+  ]
+}
